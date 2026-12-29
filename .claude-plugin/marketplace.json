@@ -1,0 +1,16 @@
+{
+  "name": "thienan-van-hanh-ccn",
+  "owner": {
+    "name": "Ban Vận hành Cụm công nghiệp"
+  },
+  "metadata": {
+    "description": "Skill theo vị trí của Ban Vận hành Cụm công nghiệp: 5 skill nghiệp vụ và 1 skill ghi góp ý."
+  },
+  "plugins": [
+    {
+      "name": "thienan-van-hanh-ccn",
+      "source": "./",
+      "description": "Skill theo vị trí của Ban Vận hành Cụm công nghiệp: 5 skill nghiệp vụ và 1 skill ghi góp ý."
+    }
+  ]
+}
