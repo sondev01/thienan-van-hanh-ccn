@@ -4,7 +4,8 @@
 python ngan_sach.py ngan_sach.csv --nguong-pct 5 --nguong-tien 500 -o ngan_sach.xlsx
 Cột: khoan_muc, loai (thu/chi), kh_nam, kh_luy_ke, tt_luy_ke  (tùy chọn: uoc_ca_nam, bien_doi)
 bien_doi = co: chi phí chạy theo doanh thu (giá vốn, hoa hồng...). Công cụ so với kế hoạch đã chỉnh theo doanh thu thực tế,
-để không gọi việc làm ít hơn là tiết kiệm.
+để không gọi việc làm ít hơn là tiết kiệm. Có nhiều nguồn thu: ghi đúng tên khoản thu mà chi phí đó chạy theo (ví dụ Doanh thu xây lắp)
+thay cho chữ co.
 """
 import argparse
 
@@ -36,14 +37,26 @@ def main():
         if k > n:
             raise LoiDuLieu(f"Dòng {d['_hang']}: kế hoạch lũy kế lớn hơn kế hoạch năm")
         ds.append((chu(d, "khoan_muc"), loai, n, k, t, so(d, "uoc_ca_nam") if chu(d, "uoc_ca_nam") else None,
-                   chuan_hoa(d.get("bien_doi")) == "co"))
+                   chuan_hoa(d.get("bien_doi"))))
     ds.sort(key=lambda x: x[1] != "thu")
+    thu = {chuan_hoa(x[0]): (i, x) for i, x in enumerate(ds, 4) if x[1] == "thu"}
+    for x in ds:
+        if x[6] not in ("", "khong", "co") and x[6] not in thu:
+            raise LoiDuLieu(f"{x[0]}: bien_doi phải là co, khong hoặc đúng tên một khoản thu trong bảng")
+        if x[6] in thu and not thu[x[6]][1][3]:
+            raise LoiDuLieu(f"{x[0]}: khoản thu làm gốc chưa có kế hoạch lũy kế nên không chỉnh theo được")
+    ds = [(*x[:6], "" if x[6] == "khong" else x[6]) for x in ds]
     thieu = [x[0] for x in ds if x[5] is None]
     if a.theo_da:
         ds = [(*x[:5], x[2] * x[4] / x[3] if x[5] is None and x[3] else x[5], x[6]) for x in ds]
     kt, tt_ = sum(x[3] for x in ds if x[1] == "thu"), sum(x[4] for x in ds if x[1] == "thu")
     he_so = tt_ / kt if kt else 1.0
-    cb = []
+    hs = lambda b: thu[b][1][4] / thu[b][1][3] if b in thu else he_so  # noqa: E731
+    if len(thu) > 1 and any(x[6] == "co" for x in ds):
+        cb_nguon = "Có nhiều nguồn thu mà bien_doi ghi co: đang chỉnh theo TỔNG thu. Ghi tên khoản thu tương ứng để so đúng"
+    else:
+        cb_nguon = None
+    cb = [cb_nguon] if cb_nguon else []
 
     wb = Workbook()
     ws = wb.active
@@ -58,9 +71,9 @@ def main():
         dau = ("E{0}-D{0}", "H{0}-C{0}") if loai == "thu" else ("D{0}-E{0}", "C{0}-H{0}")
         ghi_hang(ws, i, [an_toan(ten), loai, n, k, t, "=" + dau[0].format(i), f'=IF(D{i}=0,"",F{i}/D{i})',
                          u if u is not None else f"=E{i}+C{i}-D{i}", "=" + dau[1].format(i),
-                         f"=D{i}*{hsf}" if bien and kt else None, f"=J{i}-E{i}" if bien and kt else None], dd)
+                         (f"=D{i}*$E${thu[bien][0]}/$D${thu[bien][0]}" if bien in thu else f"=D{i}*{hsf}") if bien and kt else None, f"=J{i}-E{i}" if bien and kt else None], dd)
         if bien:
-            k *= he_so
+            k *= hs(bien)
         l = lech(loai, k, t)
         if bien and kt:
             ws.cell(i, 6).number_format = '#,##0" (*)";-#,##0" (*)"'
@@ -92,7 +105,7 @@ def main():
         print("  Cần giải thích:", t)
     if kt and any(x[6] for x in ds):
         bd_kh = sum(x[3] for x in ds if x[6])
-        gia = sum(x[4] - x[3] * he_so for x in ds if x[6])
+        gia = sum(x[4] - x[3] * hs(x[6]) for x in ds if x[6])
         print(f"  Lãi hụt (-) hoặc tăng (+) vì: doanh thu {(tt_ - kt) * (1 - bd_kh / kt):+,.0f}; chi phí biến đổi trên mỗi đồng doanh thu {-gia:+,.0f}; "
               + "; ".join(f"{x[0]} {x[3] - x[4]:+,.0f}" for x in ds if x[1] == "chi" and not x[6]))
 

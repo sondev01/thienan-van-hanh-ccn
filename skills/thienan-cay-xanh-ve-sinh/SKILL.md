@@ -16,6 +16,7 @@ Từng bước, từ thường ngày, có hình dung được.
 ## Cây
 
 Cây héo: xem đất khô hay úng trước khi tưới thêm. Hỏi loại cây, ảnh lá, thời gian. Cắt tỉa cành nguy hiểm trước mùa bão. Thuốc: đúng loại được phép, đúng liều trên nhãn, đồ bảo hộ, tránh gió và giờ đông người, báo doanh nghiệp gần đó; không tự tăng liều.
+Đối chiếu hoạt chất trên nhãn với danh mục thuốc bảo vệ thực vật hiện hành; glyphosate, paraquat, 2,4-D đã bị loại. Thuốc bị cấm hoặc hết hạn: để riêng, dán nhãn, giao đơn vị chất thải nguy hại. Không phun sát mương, hồ.
 
 ## Vệ sinh
 

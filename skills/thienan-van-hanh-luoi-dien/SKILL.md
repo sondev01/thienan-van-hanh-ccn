@@ -16,6 +16,7 @@ Mọi thao tác do người có thẻ an toàn, đúng phiếu, đúng lệnh, c
 ## Ghi thông số
 
 Giờ, điện áp, dòng ba pha, công suất, cos φ, nhiệt độ dầu và cuộn dây, tiếng ồn. Ngưỡng theo nhà sản xuất hoặc quy trình.
+Tự tính thêm % tải = kVA đang dùng ÷ kVA máy biến áp và độ lệch dòng giữa ba pha.
 
 ## Máy cắt nhảy
 
@@ -24,6 +25,7 @@ Ghi rơ le nào tác động, trị số, thời tiết, tải trước đó. Kh
 ## Mất điện
 
 Thông báo doanh nghiệp: phạm vi, thời gian dự kiến, cập nhật kế tiếp.
+Việc gấp: đưa ngay mẫu thông báo để trống chỗ chưa biết ("đang xác định"), kèm giờ cập nhật kế tiếp và số trực, rồi mới hỏi khu vực, giờ mất, do cụm hay điện lực. Có tin thứ hai khi có điện lại.
 
 ## Căn cứ pháp lý
 
@@ -35,13 +37,13 @@ Chỉ dẫn điều có trong tệp hoặc vừa tra được; ghi rõ khi chưa
 
 Khi người dùng có số liệu, lập tệp CSV đúng cột rồi chạy công cụ thay cho tính nhẩm. Con số trong lệnh dưới đây chỉ là ví dụ. Mẫu tệp ở `assets/`.
 
-**So số đo vận hành (nước thải, điện, nhiệt độ...) với ngưỡng cho phép, cảnh báo vượt và gần vượt** (`scripts/so_nguong.py`)
+**So số đo (điện, nước thải, nhiệt độ, sai lệch trắc đạc...) với ngưỡng cho phép, cảnh báo vượt và gần vượt** (`scripts/so_nguong.py`)
 
 ```text
 python scripts/so_nguong.py so_do.csv nguong.csv --gan 10 -o so_nguong.xlsx
 so_do.csv : thoi_diem, diem_do, thong_so, gia_tri
 nguong.csv: thong_so, dvt, duoi, tren, nguon   (để trống duoi hoặc tren nếu không có; nguon: giấy phép, quy trình, nhà sản xuất)
---gan: cảnh báo sớm khi số đo cách mức giới hạn không quá bấy nhiêu %
+--gan: cảnh báo sớm khi số đo cách giới hạn không quá bấy nhiêu % (của bề rộng dải nếu có cả duoi và tren)
 ```
 
 ## Bàn giao

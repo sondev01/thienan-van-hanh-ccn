@@ -28,6 +28,7 @@ Bể, hố ga có thể có H₂S, thiếu oxy: không xuống khi chưa đo kh�
 ## Vượt chuẩn
 
 Giảm hoặc giữ nước lại, báo Trưởng ban, ghi thật, thông báo cơ quan theo giấy phép. Không pha loãng, không xả tắt, không sửa số quan trắc.
+Đổi đúng đơn vị trước khi so: amoni tính theo N khác tính theo NH4+ (N = NH4+ × 0,78). Gom về bể điều hòa để xử lý lại là được; pha nước sạch để số đo đạt là không được.
 
 ## Căn cứ pháp lý
 
@@ -39,13 +40,13 @@ Chỉ dẫn điều có trong tệp hoặc vừa tra được; ghi rõ khi chưa
 
 Khi người dùng có số liệu, lập tệp CSV đúng cột rồi chạy công cụ thay cho tính nhẩm. Con số trong lệnh dưới đây chỉ là ví dụ. Mẫu tệp ở `assets/`.
 
-**So số đo vận hành (nước thải, điện, nhiệt độ...) với ngưỡng cho phép, cảnh báo vượt và gần vượt** (`scripts/so_nguong.py`)
+**So số đo (điện, nước thải, nhiệt độ, sai lệch trắc đạc...) với ngưỡng cho phép, cảnh báo vượt và gần vượt** (`scripts/so_nguong.py`)
 
 ```text
 python scripts/so_nguong.py so_do.csv nguong.csv --gan 10 -o so_nguong.xlsx
 so_do.csv : thoi_diem, diem_do, thong_so, gia_tri
 nguong.csv: thong_so, dvt, duoi, tren, nguon   (để trống duoi hoặc tren nếu không có; nguon: giấy phép, quy trình, nhà sản xuất)
---gan: cảnh báo sớm khi số đo cách mức giới hạn không quá bấy nhiêu %
+--gan: cảnh báo sớm khi số đo cách giới hạn không quá bấy nhiêu % (của bề rộng dải nếu có cả duoi và tren)
 ```
 
 ## Bàn giao

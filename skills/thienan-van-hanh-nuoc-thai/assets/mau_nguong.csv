@@ -1,5 +1,6 @@
 thong_so,dvt,duoi,tren,nguon
-pH,,6,9,Số minh họa - thay bằng giấy phép
-COD,mg/L,,100,Số minh họa - thay bằng giấy phép
-TSS,mg/L,,100,Số minh họa - thay bằng giấy phép
-Amoni,mg/L,,10,Số minh họa - thay bằng giấy phép
+Điện áp dây,V,361,399,Số minh họa - thay bằng quy trình vận hành
+Nhiệt độ dầu máy biến áp,°C,,90,Số minh họa - thay bằng tài liệu nhà sản xuất
+Sai lệch tim trục,mm,-8,8,Số minh họa - thay bằng tiêu chuẩn dự án
+pH,,6,9,Số minh họa - thay bằng giấy phép môi trường
+COD,mg/L,,100,Số minh họa - thay bằng giấy phép môi trường

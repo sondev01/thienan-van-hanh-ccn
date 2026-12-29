@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""So số đo vận hành (nước thải, điện, nhiệt độ...) với ngưỡng cho phép, cảnh báo vượt và gần vượt.
+"""So số đo (điện, nước thải, nhiệt độ, sai lệch trắc đạc...) với ngưỡng cho phép, cảnh báo vượt và gần vượt.
 
 python so_nguong.py so_do.csv nguong.csv --gan 10 -o so_nguong.xlsx
 so_do.csv : thoi_diem, diem_do, thong_so, gia_tri
 nguong.csv: thong_so, dvt, duoi, tren, nguon   (để trống duoi hoặc tren nếu không có; nguon: giấy phép, quy trình, nhà sản xuất)
---gan: cảnh báo sớm khi số đo cách mức giới hạn không quá bấy nhiêu %
+--gan: cảnh báo sớm khi số đo cách giới hạn không quá bấy nhiêu % (của bề rộng dải nếu có cả duoi và tren)
 """
 import argparse
 
 from openpyxl import Workbook
 
-from xlsx_chung import (NEN_CANH_BAO, NEN_NHAP, LoiDuLieu, an_toan, chay, chu, doc_bang, ghi_canh_bao, ghi_hang, hang_tieu_de, luu, so, tieu_de, trang_in)
+from xlsx_chung import (NEN_CANH_BAO, NEN_NHAP, LoiDuLieu, an_toan, chay, chu, chuan_hoa, doc_bang, ghi_canh_bao, ghi_hang, hang_tieu_de, luu, so, tieu_de, trang_in)
 
 
 def danh_gia(x, duoi, tren, gan):
     if (duoi is not None and x < duoi) or (tren is not None and x > tren):
         return "VƯỢT"
-    if (tren is not None and x >= tren * (1 - gan / 100)) or (duoi is not None and x <= duoi * (1 + gan / 100)):
+    # Có đủ hai đầu thì lấy % bề rộng dải; một đầu thì lấy % độ lớn của ngưỡng (đúng cả khi ngưỡng âm).
+    le = (lambda n: (tren - duoi) * gan / 100) if None not in (duoi, tren) else (lambda n: abs(n) * gan / 100)
+    if (tren is not None and x >= tren - le(tren)) or (duoi is not None and x <= duoi + le(duoi)):
         return "Gần ngưỡng"
     return "Đạt"
 
@@ -37,6 +39,8 @@ def main():
         ng[t] = (chu(d, "dvt"), duoi, tren, chu(d, "nguon"))
         if not chu(d, "nguon"):
             cb.append(f"Ngưỡng {t} chưa ghi nguồn")
+        elif "minh_hoa" in chuan_hoa(chu(d, "nguon")):
+            cb.append(f"Ngưỡng {t} là SỐ MINH HỌA: thay bằng giấy phép, quy trình hoặc tiêu chuẩn dự án, chưa được dùng để kết luận đạt")
     wb = Workbook()
     ws = wb.active
     ws.title = "So ngưỡng"
